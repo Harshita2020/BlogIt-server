@@ -1,6 +1,7 @@
-import express from "express";
+import express, {Request, Response} from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import authRoutes from "./src/routes/auth.routes";
 
 dotenv.config();
 
@@ -44,18 +45,21 @@ const posts = [
     }
 ]
 
-app.get("/", (req, res) => {
-  console.log("API is running....");
+app.get("/", (Request, Response) => {
+  Response.status(200).json({ message: "Welcome to the BlogProject API!" });
 });
 
-app.get("/health", (req, res) => {
-  res.status(200).json({ message: "BlogProject running!" });
+app.get("/health", (Request, Response) => {
+  Response.status(200).json({ message: "BlogProject running!" });
 });
 
-app.get("/feed/get", (req, res) => {
-  res
+app.get("/feed/get", (Request, Response) => {
+  Response
     .status(200)
     .json({ message: "Feed fetched successfully!", data: posts, success: true });
 });
+
+app.use("/auth", authRoutes);
+
 
 export default app;
